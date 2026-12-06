@@ -1,0 +1,39 @@
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:200;font-display:swap;src:url(../fonts/montserrat-200-latin.woff2) format("woff2")}
+:root{
+  --gray:#646464;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --page-left:max(20px,var(--safe-left));
+  --page-right:max(20px,var(--safe-right));
+}
+*{box-sizing:border-box}
+html{--w:min(1vw,1.7778vh);font-size:calc(max(min(14px + .75 * var(--w),50px),14.5px + .75 * var(--w)))}
+body{margin:0;background:var(--gray);font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.cover{overflow:hidden;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--safe-top) var(--page-right) var(--safe-bottom) var(--page-left)}
+.polaroid{
+  --view-height:calc(100vh - var(--safe-top) - var(--safe-bottom));
+  --preferred:min(76vw + 16px,260px + 22vw);
+  --height-limit:calc(var(--view-height)*.505 + max(0px,var(--view-height) - 100vw)*.5);
+  --s:min(var(--preferred),var(--height-limit),(var(--view-height) - 5.75rem)/1.218,100vw - var(--page-left) - var(--page-right));
+  position:relative;width:var(--s);height:calc(var(--s)*609/500 - 3px);margin:0 auto 1rem;animation:drop 6s cubic-bezier(.455,.03,.2,1) both}
+.polaroid div{position:absolute;inset:0;background:url(../images/polaroid.jpg) 0 0/100% auto no-repeat}
+.polaroid .p1{background-position:0 50%;z-index:1;animation:develop 8s cubic-bezier(.16,1,.3,1) 3s both}
+.polaroid .p2{background-position:0 100%;z-index:2;animation:develop 12s cubic-bezier(.7,0,.84,0) 2s both}
+@supports (height:1dvh){.polaroid{--view-height:calc(100dvh - var(--safe-top) - var(--safe-bottom))}}
+.polaroid .signature{position:absolute;z-index:3;left:50%;top:87.5%;width:calc(var(--s)*.5);height:auto;transform:translate(-50%,-50%) rotate(-2.2deg);mix-blend-mode:multiply;pointer-events:none}
+@keyframes drop{from{transform:translateY(100vh)}to{transform:none}}
+@keyframes develop{from{opacity:0}to{opacity:1}}
+@keyframes reveal{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+.social{--ic:clamp(26px,1.25rem,34px);--hit:10.5px;display:flex;justify-content:center;align-items:flex-start;min-height:3.75rem;gap:calc(clamp(22px,2.5vw,36px) - 2 * var(--hit));opacity:0;visibility:hidden}
+.contacts-visible .social{animation:reveal 2.5s cubic-bezier(.455,.03,.2,1) both}
+.social a,.social button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:var(--hit);border:0;background:none;color:#fff;cursor:pointer;opacity:.8;transition:opacity .3s ease,transform .3s ease;-webkit-tap-highlight-color:transparent;outline:none}
+.social a:focus-visible,.social button:focus-visible{opacity:1;transform:translateY(-3px)}
+@media (hover:hover){.social a:hover,.social button:hover{opacity:1;transform:translateY(-3px)}}
+.social a:active,.social button:active{transform:translateY(-1px)}
+.social svg{height:var(--ic);width:auto;fill:currentColor;display:block}
+
+.cover:not(.ready){display:none}
+.cover.still .polaroid,.cover.still .polaroid div,.cover.still .social{animation:none;opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.social a,.social button{transition:none}.social a:hover,.social button:hover,.social a:focus-visible,.social button:focus-visible{transform:none}}
