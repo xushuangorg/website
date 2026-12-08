@@ -1,6 +1,6 @@
 # Xu Shuang
 
-Source for https://xushuang.org. A static HTML, CSS and JavaScript website with a developing Polaroid photo and animated signature.
+Source for https://xushuang.org. A static HTML, CSS and JavaScript website with a developing Polaroid photo.
 
 ## Local preview
 
