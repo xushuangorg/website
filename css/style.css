@@ -72,6 +72,17 @@ body {
   background-position: 0 100%;
 }
 
+.developed::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--photo-width) * .088 - 3px);
+  left: 7.4%;
+  width: 85.4%;
+  aspect-ratio: 1708 / 1730;
+  background: radial-gradient(ellipse farthest-corner, transparent 58%, rgb(0 0 0 / 4%) 79%, rgb(0 0 0 / 16%));
+  pointer-events: none;
+}
+
 .social {
   --link-padding: 10.5px;
   display: flex;
