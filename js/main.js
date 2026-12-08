@@ -15,34 +15,16 @@
     contacts.classList.add('visible');
   }
 
-  function stopListening() {
-    photo.removeEventListener('animationend', onAnimationEnd);
-    window.removeEventListener('pointerdown', fastForward);
-    window.removeEventListener('keydown', fastForward);
+  function onPhotoSettled(event) {
+    if (event.target !== photo || event.animationName !== 'drop') return;
+    photo.removeEventListener('animationend', onPhotoSettled);
+    showContacts();
   }
 
   function showStillPhoto() {
     cover.classList.remove('loading', 'playing');
+    photo.removeEventListener('animationend', onPhotoSettled);
     showContacts();
-    stopListening();
-  }
-
-  function onAnimationEnd(event) {
-    if (event.animationName === 'drop') showContacts();
-    if (event.target.classList.contains('developed')) stopListening();
-  }
-
-  function fastForward(event) {
-    const activatingLink = event.type === 'pointerdown' || event.key === 'Enter';
-    if (activatingLink && event.target instanceof Element && event.target.closest('.social a')) return;
-
-    const duration = 1100;
-    for (const animation of photo.getAnimations({ subtree: true })) {
-      const remaining = animation.effect.getComputedTiming().endTime - animation.currentTime;
-      if (remaining > duration) animation.updatePlaybackRate(remaining / duration);
-    }
-    showContacts();
-    stopListening();
   }
 
   const image = new Image();
@@ -53,9 +35,7 @@
       return;
     }
     cover.classList.replace('loading', 'playing');
-    photo.addEventListener('animationend', onAnimationEnd);
-    window.addEventListener('pointerdown', fastForward);
-    window.addEventListener('keydown', fastForward);
+    photo.addEventListener('animationend', onPhotoSettled);
     reducedMotion.addEventListener('change', showStillPhoto, { once: true });
   }, showStillPhoto);
 })();
